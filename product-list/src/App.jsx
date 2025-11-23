@@ -1,9 +1,11 @@
-import React, { useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import axios from 'axios'
 import Products from './Products'
+import Header from './Header'
+import Footer from './Footer'
 import './App.css'
 
-export default function App() {
+function App() {
   useEffect(() => {
     fetchProducts()
   }, [])
@@ -22,7 +24,10 @@ export default function App() {
 
   return (
     <>
+      <Header />
       <Products data={data} />
+      <Footer />
     </>
   )
 }
+export default App
