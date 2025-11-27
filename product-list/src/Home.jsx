@@ -1,33 +1,41 @@
 import { useEffect, useState } from 'react'
 import axios from 'axios'
 import Products from './Products'
-import Header from './Header'
-import Footer from './Footer'
-import './App.css'
+import './Home.css'
+import Loading from './Loading'
 
-function App() {
+function Home() {
+
   useEffect(() => {
     fetchProducts()
   }, [])
   const [data, setData] = useState([])
+  const [loading, setLoading] = useState(false)
+
+
   async function fetchProducts() {
     try {
+      setLoading(true)
       const temp = await axios.get('https://fakestoreapi.com/products')
       const response = temp.data
       console.log(response)
       setData(response)
+      setLoading(false)
+
     }
     catch (error) {
       console.log(error);
     }
   }
+  
+  if (loading)
+    return <Loading loading={loading} />
+  else
+    return (
+      <>
+        <Products data={data} />
+      </>
 
-  return (
-    <>
-      <Header />
-      <Products data={data} />
-      <Footer />
-    </>
-  )
+    )
 }
-export default App
+export default Home
