@@ -394,6 +394,9 @@ body{
   font-size: 16px;
   color: #333;
 }
+.hideAddToCart{
+  display: none;
+}
 
 
 /* ---------------- RESPONSIVE ---------------- */

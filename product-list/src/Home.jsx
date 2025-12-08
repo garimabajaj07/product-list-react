@@ -1,17 +1,17 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState,useContext } from 'react'
 import axios from 'axios'
 import Products from './Products'
 import './Home.css'
 import Loading from './Loading'
+import { cartContext } from './contexts/CartProvider'
 
 function Home() {
 
   useEffect(() => {
     fetchProducts()
   }, [])
-  const [data, setData] = useState([])
+  const {data, setData} = useContext(cartContext)
   const [loading, setLoading] = useState(false)
-
 
   async function fetchProducts() {
     try {
@@ -27,13 +27,13 @@ function Home() {
       console.log(error);
     }
   }
-  
+
   if (loading)
     return <Loading loading={loading} />
   else
     return (
       <>
-        <Products data={data} />
+        <Products data={data}/>
       </>
 
     )

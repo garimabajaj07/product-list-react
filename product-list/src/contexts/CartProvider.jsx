@@ -1,14 +1,26 @@
 import { createContext, useState } from "react"
-
 export const cartContext = createContext();
 
 function CartProvider({ children }) {
+    const [data, setData] = useState([])
     const [addToCart, setAddToCart] = useState([])
+    const [btnDisable, SetBtnDisable] = useState([])
+
+    function addProduct(id) {
+        const findId = data.find((obj) => {
+            return id === obj.id
+        })
+        console.log(findId);
+
+        if (findId) {
+            handleAddToCart(findId)
+            SetBtnDisable((a) => [...a, id])
+        }
+    }
 
     // Adding to cart
     function handleAddToCart(product) {
         setAddToCart([...addToCart, { id: product.id, title: product.title, img: product.image, price: product.price, quantity: 1 }])
-        
     }
 
     // delete cart item
@@ -36,7 +48,8 @@ function CartProvider({ children }) {
         )
     }
     //increase product qty
-    function handleIncrease(idToIncrease) {
+    function handleIncrease(idToIncrease)// on which user is clicking// 
+    {
         setAddToCart(
             addToCart.map((product) => {
                 if (product.id == idToIncrease) {
@@ -45,10 +58,10 @@ function CartProvider({ children }) {
                 else
                     return product
             })
-        )           
+        )
     }
     return (
-        <cartContext.Provider value={{ addToCart, setAddToCart, handleDelete, handleDecrease, handleIncrease, handleAddToCart }}>
+        <cartContext.Provider value={{ data, addToCart, setData, setAddToCart, handleDelete, handleDecrease, handleIncrease, handleAddToCart, addProduct, btnDisable }}>
             {children}
         </cartContext.Provider>
     )
